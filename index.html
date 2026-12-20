@@ -49,6 +49,7 @@
   <nav aria-label="Sections">
     <ul>
       <li><a href="#fix">Repairs</a></li>
+      <li><a href="#device">Find a part</a></li>
       <li><a href="#prices">Prices</a></li>
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#visit">Visit</a></li>
@@ -67,7 +68,7 @@
         <a class="btn btn--primary" href="tel:+17186761010">Call (718) 676-1010</a>
         <a class="btn" href="https://www.google.com/maps/place/Sheepshead+Bay+Wireless/data=!4m7!3m6!1s0x89c244644485279b:0x51b21d125dbcb876!8m2!3d40.5858324!4d-73.9516093!16s%2Fg%2F11cp1j65pm!19sChIJmyeFRGREwokRdri8XRIdslE?hl=en" rel="noopener">Directions</a>
       </div>
-      <p class="hero__rating"><strong>4.5 stars</strong> from <a href="https://www.google.com/maps/place/Sheepshead+Bay+Wireless/data=!4m7!3m6!1s0x89c244644485279b:0x51b21d125dbcb876!8m2!3d40.5858324!4d-73.9516093!16s%2Fg%2F11cp1j65pm!19sChIJmyeFRGREwokRdri8XRIdslE?hl=en" rel="noopener">101 Google reviews</a></p>
+      <p class="hero__rating"><strong><span data-odo>4.5</span> stars</strong> from <a href="https://www.google.com/maps/place/Sheepshead+Bay+Wireless/data=!4m7!3m6!1s0x89c244644485279b:0x51b21d125dbcb876!8m2!3d40.5858324!4d-73.9516093!16s%2Fg%2F11cp1j65pm!19sChIJmyeFRGREwokRdri8XRIdslE?hl=en" rel="noopener">101 Google reviews</a></p>
     </div>
 
     <aside class="desk well" id="hours" aria-labelledby="hours-title">
@@ -121,6 +122,35 @@
           <li>Storage <span class="tag tag--out">example</span></li>
           <li>Slow startup <span class="tag tag--out">example</span></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container spin" id="device" aria-labelledby="device-title">
+    <div class="spin__grid">
+      <figure class="spin__fig">
+        <div class="spin__stage" tabindex="0" role="img" aria-label="Illustration of a generic phone that turns slowly. Drag it, or use the left and right arrow keys, to turn it.">
+          <svg class="spin__static" viewBox="0 0 120 200" aria-hidden="true" focusable="false"><rect class="spin__static-body" x="20" y="10" width="80" height="180" rx="14"/><rect class="spin__static-screen" x="26" y="16" width="68" height="168" rx="9"/><circle class="spin__static-cam" cx="60" cy="25" r="2.5"/></svg>
+          <canvas class="spin__canvas" width="108" height="96" hidden></canvas>
+          <span class="spin__dot" data-part="screen" aria-hidden="true"></span>
+          <span class="spin__dot" data-part="battery" aria-hidden="true"></span>
+          <span class="spin__dot" data-part="port" aria-hidden="true"></span>
+        </div>
+        <figcaption class="spin__cap">Illustration of a generic device, not a real model. Drag to turn it.</figcaption>
+      </figure>
+      <div class="spin__text">
+        <h2 id="device-title">Show us what broke.</h2>
+        <p class="spin__lead">Pick a part to find it on the device. Then call or text a photo.</p>
+        <div class="spin__toggle" role="group" aria-label="Device shape">
+          <button type="button" class="seg" data-device="phone" aria-pressed="true">Phone</button>
+          <button type="button" class="seg" data-device="tablet" aria-pressed="false">Tablet</button>
+        </div>
+        <ul class="ruled list spin__parts">
+          <li><button type="button" class="spin__part" data-part="screen" aria-pressed="false">Screen</button> <span class="tag tag--out">example</span></li>
+          <li><button type="button" class="spin__part" data-part="battery" aria-pressed="false">Battery</button> <span class="tag tag--out">example</span></li>
+          <li><button type="button" class="spin__part" data-part="port" aria-pressed="false">Charging port</button> <span class="tag tag--out">example</span></li>
+        </ul>
+        <p class="ph-note">Placeholder: the shop confirms which repairs it offers for each device.</p>
       </div>
     </div>
   </section>
@@ -179,13 +209,20 @@
     <div class="reviews">
       <div class="reviews__score">
         <h2 id="reviews-title">Reviews</h2>
-        <p class="score"><span class="score__num">4.5</span> <span class="score__of">stars from 101 Google reviews</span></p>
+        <p class="score"><span class="score__num" data-odo>4.5</span> <span class="score__of">stars from <span data-odo>101</span> Google reviews</span></p>
         <a class="reviews__link" href="https://www.google.com/maps/place/Sheepshead+Bay+Wireless/data=!4m7!3m6!1s0x89c244644485279b:0x51b21d125dbcb876!8m2!3d40.5858324!4d-73.9516093!16s%2Fg%2F11cp1j65pm!19sChIJmyeFRGREwokRdri8XRIdslE?hl=en" rel="noopener">Read all 101 reviews on Google</a>
       </div>
-      <ul class="cards">
-        <li class="card placeholder"><p class="ph-note">Placeholder: your best Google review here</p><p class="card__by">Reviewer’s first name</p></li>
-        <li class="card placeholder"><p class="ph-note">Placeholder: your best Google review here</p><p class="card__by">Reviewer’s first name</p></li>
-      </ul>
+      <div class="deck">
+        <ul class="cards" tabindex="0" aria-label="Review cards, scroll sideways">
+          <li class="card placeholder"><p class="ph-note">Placeholder: your best Google review here</p><p class="card__by">Reviewer’s first name</p></li>
+          <li class="card placeholder"><p class="ph-note">Placeholder: your best Google review here</p><p class="card__by">Reviewer’s first name</p></li>
+          <li class="card placeholder"><p class="ph-note">Placeholder: your best Google review here</p><p class="card__by">Reviewer’s first name</p></li>
+        </ul>
+        <div class="deck__nav" hidden>
+          <button type="button" class="btn deck__btn" data-dir="-1" aria-label="Previous review">Previous</button>
+          <button type="button" class="btn deck__btn" data-dir="1" aria-label="Next review">Next</button>
+        </div>
+      </div>
     </div>
   </section>
 

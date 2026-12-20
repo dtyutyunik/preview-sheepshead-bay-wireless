@@ -3,6 +3,7 @@
  * axes: light/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, no photos or prices; the short Saturday and closed Sunday are the facts a walk-in needs, so the hours sit on the first screen */
 /* Hallmark · waive 22 · ink and greys at zero chroma · a repair counter notice is printed in plain black, teal only for open */
+/* Hallmark · v2 creative pass 2026-12-20 · signature 2: a sprite-stacked fake-3D device on the counter, turning slowly, drag to turn, parts light up in the open teal · micro: odometer on 4.5 and 101, carousel depth on the review placeholder cards */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -136,3 +137,57 @@
   .nav__call { display: none; }
   body { padding-bottom: 72px; }
 }
+
+/* ---------- signature: sprite-stacked device (illustration) ---------- */
+.spin__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; }
+.spin__fig { margin: 0; min-width: 0; display: grid; gap: var(--space-sm); justify-items: center; padding: var(--space-xl) var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+.spin__stage { position: relative; width: 100%; display: grid; place-items: center; min-height: 300px; cursor: grab; touch-action: pan-y; border-radius: var(--radius-card); user-select: none; -webkit-user-select: none; }
+.spin__stage.is-dragging { cursor: grabbing; }
+.spin__stage:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; }
+.spin__canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.spin__static { width: 120px; height: 200px; }
+.spin__static-body { fill: var(--color-muted); }
+.spin__static-screen { fill: var(--color-ink); }
+.spin__static-cam { fill: var(--color-ink-2); }
+.spin.is-live .spin__static { display: none; }
+.spin__dot { position: absolute; left: 0; top: 0; width: 16px; height: 16px; margin: calc(-1 * var(--space-xs)) 0 0 calc(-1 * var(--space-xs)); border-radius: var(--radius-pill); background: var(--color-paper); box-shadow: 0 0 0 2px var(--color-accent), 0 2px 6px color-mix(in oklab, var(--color-ink) 20%, transparent); opacity: 0; pointer-events: none; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.spin.is-live .spin__dot { opacity: 1; pointer-events: auto; cursor: pointer; }
+.spin.is-live .spin__dot.is-away { opacity: 0.25; }
+.spin__dot.is-lit { background: var(--color-accent); transform: scale(1.25); }
+.spin__cap { font-size: var(--text-sm); color: var(--color-muted); text-align: center; }
+.spin__text { display: grid; gap: var(--space-lg); align-content: center; }
+.spin__text h2 { font-size: var(--text-section); }
+.spin__lead { color: var(--color-ink-2); font-size: var(--text-lead); max-width: 34ch; }
+.spin__toggle { display: inline-flex; justify-self: start; padding: var(--space-3xs); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+.seg { min-height: 40px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.seg:hover { color: var(--color-ink); }
+.seg[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.seg:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.spin__part { flex: 1; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--color-ink); font: 600 var(--text-lg)/1.2 var(--font-body); text-align: left; cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+.spin__part:hover { color: var(--color-accent); }
+.spin__part:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
+.spin__part[aria-pressed="true"] { color: var(--color-accent); }
+@media (max-width: 60rem) { .spin__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .spin__fig { padding: var(--space-lg) 0; } .spin__stage { min-height: 260px; } }
+
+/* ---------- micro: carousel depth on review cards ---------- */
+.deck { display: grid; gap: var(--space-md); min-width: 0; container-type: inline-size; }
+.reviews .cards { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 70cqi; gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-sm) 15cqi; scrollbar-width: none; overscroll-behavior-x: contain; }
+.reviews .cards::-webkit-scrollbar { display: none; }
+.reviews .cards:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-card); }
+.reviews .card { scroll-snap-align: center; min-height: 220px; background: var(--color-paper); transform: scale(calc(1 - 0.1 * var(--d, 0))); opacity: calc(1 - 0.5 * var(--d, 0)); filter: blur(calc(var(--d, 0) * 1.5px)); }
+.deck__nav { display: flex; justify-content: center; gap: var(--space-sm); }
+.deck__nav[hidden] { display: none; }
+.deck__btn { min-height: 40px; font-size: var(--text-sm); }
+@media (max-width: 60rem) { .reviews .cards { grid-auto-columns: 80cqi; padding-inline: 10cqi; } .reviews .card { min-height: 160px; } }
+
+/* ---------- micro: odometer ---------- */
+.odo { display: inline-flex; height: 1.15em; line-height: 1.15em; overflow: hidden; vertical-align: baseline; }
+.odo__c { display: block; height: 1.15em; }
+.odo__s { display: flex; flex-direction: column; transition: transform 1600ms var(--ease-out); }
+.odo__s > span { display: block; height: 1.15em; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .odo__s, .spin__dot, .seg, .spin__part { transition: none; }
+  .reviews .cards { scroll-behavior: auto; }
+}
+.btn:disabled, .seg:disabled, .spin__part:disabled { opacity: 0.45; cursor: not-allowed; }
