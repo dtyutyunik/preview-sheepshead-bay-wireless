@@ -2,26 +2,17 @@
 
 A free concept preview of a one-page website for Sheepshead Bay Wireless, a phone repair shop at 1701 Sheepshead Bay Rd, Brooklyn. It shows the owner what their own site could look like. It is not the official site and is not published.
 
-## Look: "Under the blue awning"
+## Look (v4, 2026-12-20 fix round)
 
-Light, clean and local, built from the shop's own storefront: the bright blue awning with the giant white REPAIR word, black storefront frame, silver electronics.
+GPT's v3 layout won the blind review; this version keeps it and adds the best parts of Claude's v3.
 
-- Palette: awning blue `#1E63C6`, deep navy `#0F2A55`, storefront black `#111318`, white, Apple silver `#D9DCE1`, porcelain `#F3F6FA`.
-- Type: Barlow Condensed ExtraBold for the sign lettering (REPAIR, device names, the 4.5 score, footer wordmark) and Manrope for everything else.
-- Hero: full-bleed awning blue under a scalloped awning valance, a giant white REPAIR, "iPhone, iPad and iMac.", Call and Directions, and the real 4.5 stars (with a half star) from 101 Google reviews.
-
-## Signature piece: "What's broken? Let's take a look inside."
-
-A 3D phone you can turn (drag, or arrow keys). It is built in code with three.js: cover glass, display, frame, logic board, battery, charging port and back glass are separate parts.
-
-- At rest it sits as an exploded view, with hotspots on the screen, battery and charging port.
-- Pick a problem (or a hotspot) and the phone opens toward it: the cracked glass lifts off, the back slides away and the battery lights up, or the phone tips forward and the port slides out.
-- The matching row opens with a photo, one question the shop needs answered, and a Call button.
-- It is captioned "Illustrative 3D phone, not a real model". There is no model file to download.
-- It loads only when the section comes near. Before that, or without WebGL, a placeholder photo shows.
-- With reduced motion it does not sway and parts jump straight to place.
-
-Second piece: a before and after slider. One stock photo of a cracked phone, and the same photo retouched (the clean right half mirrored over the cracked corner) to show a repaired screen. It is labeled as an example. It works with a mouse, touch and the keyboard (it is a range input).
+- Palette: awning blue `#1E63C6`, deep navy `#0F2A55`, white, silver lines. Type: Barlow Condensed for the REPAIR sign and the 4.5 score, Manrope for everything else.
+- Hero: the shop's scalloped blue awning across the top, a giant white REPAIR sized to fit its column, Call and Directions, and a photo carousel with navy chevron buttons and a 1 / 3 counter.
+- "What's wrong with your phone?": three example problems linked to a 3D phone built in code with three.js. Picking a problem (or a hotspot) opens the phone toward the screen, battery or charging port. It loads only near the section; before that, or without WebGL, a placeholder photo shows. Captioned "Illustrative 3D phone, not a real model".
+- Before and after slider: one stock photo of a cracked phone, and the same photo retouched (the clean right half mirrored over the cracked corner) to show a repaired screen. Labeled as an example. Works with mouse, touch and keyboard (a range input).
+- Reviews: the real 4.5 score with a half star, a link to all 101 Google reviews, and two review cards for the owner to fill.
+- Visit: a small REPAIR awning sign, address, phone, weekly hours with today highlighted, and a full-color Google map with its pin (a styled "Open in Google Maps" card sits underneath in case the map does not load).
+- Phones: a sticky Call and Directions bar that appears only after the hero buttons scroll away.
 
 ## Placeholders the owner must fill
 
@@ -39,23 +30,23 @@ All photos are stock placeholder photos from Unsplash (Unsplash License, free fo
 
 | File | Author | Source |
 |---|---|---|
-| gloved-hands-holding-phone.webp | Vitalijus | https://unsplash.com/photos/a-person-in-blue-gloves-holding-a-cell-phone-y2QUqmEzjzA |
-| broken-phone-in-hand.webp | Joseph Sharp | https://unsplash.com/photos/a-person-holding-a-broken-iphone-in-their-hand-veX5rbTX-sg |
-| technician-fixing-phone.webp | max bushuev | https://unsplash.com/photos/person-fixing-phone-U46ib4fUniY |
-| broken-phone-table.webp | Greg Rosenke | https://unsplash.com/photos/a-broken-cell-phone-sitting-on-top-of-a-white-table-FD8TFvky9A8 |
+| gloved-hands-holding-phone.jpg | Vitalijus | https://unsplash.com/photos/a-person-in-blue-gloves-holding-a-cell-phone-y2QUqmEzjzA |
+| broken-phone-in-hand.jpg | Joseph Sharp | https://unsplash.com/photos/a-person-holding-a-broken-iphone-in-their-hand-veX5rbTX-sg |
+| technician-fixing-phone.jpg | max bushuev | https://unsplash.com/photos/person-fixing-phone-U46ib4fUniY |
+| broken-phone-table.jpg | Greg Rosenke | https://unsplash.com/photos/a-broken-cell-phone-sitting-on-top-of-a-white-table-FD8TFvky9A8 |
 | cracked-phone-white.webp and cracked-phone-white-repaired.webp (retouched) | Dong Xu | https://unsplash.com/photos/a-cell-phone-with-a-broken-screen-on-a-white-background-uK1NDNxktho |
-| phone-internals-open.webp, phone-components-exposed.webp | Sandeep | https://unsplash.com/photos/disassembled-smartphone-revealing-internal-electronic-components-l1uzgDexxd4 and https://unsplash.com/photos/a-disassembled-smartphone-with-its-internal-components-exposed-x243E3Re1Q4 |
+| phone-parts-removed.jpg | KAT | https://unsplash.com/photos/a-close-up-of-a-cell-phone-with-parts-removed-YPj0Mi7aQtY |
+| phone-internals-open.jpg, phone-components-exposed.jpg | Sandeep | https://unsplash.com/photos/disassembled-smartphone-revealing-internal-electronic-components-l1uzgDexxd4 and https://unsplash.com/photos/a-disassembled-smartphone-with-its-internal-components-exposed-x243E3Re1Q4 |
 
 The 3D phone is made in code for this page (no third-party model).
 
 ## Stack
 
-No build step. Plain `index.html`, `css/styles.css`, `js/main.js`, `js/repair-view.js`.
+No build step. Plain `index.html`, `styles.css`, `main.js`, and `js/repair-view.js` (the 3D phone).
 
-- From jsDelivr through an importmap: three.js 0.170 (only for the 3D phone, loaded when near), GSAP 3.13 with ScrollTrigger, Lenis 1.3 (desktop only).
+- From jsDelivr: three.js 0.170 through an importmap (only for the 3D phone, loaded when near), and on desktop GSAP 3.13 with ScrollTrigger and Lenis.
 - Google Fonts: Barlow Condensed and Manrope. Google Maps embed in full color.
 - Without JavaScript the page still has every fact, the hours, the map and the call buttons.
-- Phones get a lighter version: no smooth scrolling, no idle sway on the 3D phone, lower pixel ratio, and a sticky Call and Directions bar that appears once the hero buttons scroll away.
 - Open now and today's hours use New York time.
 - Link straight to one problem with `?issue=screen`, `?issue=battery` or `?issue=port`.
 
